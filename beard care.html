@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDDVE | Beard Care</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="mystyle.css">
+<style>
+body{background:#faf9f6}
+.nav-icons{display:flex;align-items:center;gap:20px}
+.nav-icons a{color:inherit;text-decoration:none;position:relative;font-size:19px}
+.count-badge{position:absolute;top:-9px;right:-11px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#222;color:#fff;font-size:10px;line-height:17px;text-align:center}
+.hero-section{margin-top:75px}
+.product-img{width:100%;height:280px;object-fit:contain;object-position:center;background:#fff;padding:12px}
+.product-card{height:100%;position:relative;transition:transform .25s ease}
+.product-card:hover{transform:translateY(-5px)}
+.product-card .card-title{font-size:16px}
+.product-card .card-body{padding:16px}
+.wishlist-btn{position:absolute;top:12px;right:14px;z-index:2;border:0;background:#fff;border-radius:50%;width:36px;height:36px;box-shadow:0 2px 8px #00000018;color:#333}
+.wishlist-btn.active{color:#b42332}
+.sidebar-product{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #eee;align-items:flex-start}
+.sidebar-product-img{width:72px;height:78px;object-fit:contain;background:#f7f5f1;padding:5px;flex-shrink:0}
+.sidebar-product-info{flex:1;min-width:0}
+.sidebar-product-info h6{font-size:14px;margin-bottom:5px}
+.sidebar-product-info p{font-size:13px;margin-bottom:6px}
+.qty-controls{display:flex;align-items:center;gap:8px;margin-top:7px}
+.qty-controls button{width:26px;height:26px;border:1px solid #ddd;background:#fff;border-radius:3px}
+.empty-state{text-align:center;color:#777;padding:35px 10px}
+.checkout-modal .modal-content{border:0;border-radius:10px;overflow:hidden}
+.checkout-modal .modal-header{padding:20px 26px;flex:0 0 auto}
+.checkout-modal .modal-body{padding:24px 26px;overflow-y:auto;min-height:0}
+.checkout-modal .modal-footer{flex:0 0 auto;padding:14px 26px}
+.checkout-heading{font-family:Georgia,serif;font-size:23px;margin-bottom:18px}
+.checkout-modal .form-control,.checkout-modal .form-select{border-radius:3px;padding:10px;font-size:14px}
+.checkout-modal .form-label{font-size:13px;font-weight:600}
+.checkout-summary{background:#f7f5f1;padding:18px;border-radius:5px;min-width:0;overflow:hidden}
+.checkout-summary-item{display:flex;align-items:center;gap:11px;margin-bottom:15px;min-width:0}
+.checkout-summary-item img{width:60px!important;height:65px!important;max-width:60px!important;object-fit:contain!important;background:#fff;padding:4px;flex-shrink:0}
+.checkout-summary-details{flex:1;min-width:0}
+.checkout-summary-details h6{font-size:13px;margin-bottom:4px}
+.checkout-summary-details p{font-size:12px;color:#777;margin:0}
+.checkout-summary-item strong{font-size:13px;white-space:nowrap}
+.payment-option{display:block;border:1px solid #ddd;padding:12px;margin-bottom:9px;border-radius:4px;cursor:pointer}
+.payment-option:has(input:checked){border-color:#222;background:#faf9f6}
+#checkoutModal .modal-dialog{height:calc(100vh - 30px);max-height:calc(100vh - 30px);margin:15px auto}
+#checkoutModal .modal-content{display:flex;flex-direction:column;height:100%;max-height:100%}
+#checkoutModal #checkoutForm{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}
+#checkoutModal .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b5b5b5 #f1f1f1}
+#checkoutModal .modal-body::-webkit-scrollbar{width:8px}
+#checkoutModal .modal-body::-webkit-scrollbar-thumb{background:#b5b5b5;border-radius:10px}
+#checkoutModal .modal-body::-webkit-scrollbar-track{background:#f1f1f1}
+.order-success{text-align:center;padding:35px 20px}
+.order-success i{font-size:55px;color:#198754}
+@media(max-width:767px){.product-img{height:190px}.hero-section img{height:280px!important}.checkout-modal .modal-body{padding:17px}}
+@media(max-width:575px){#checkoutModal .modal-dialog{height:calc(100vh - 16px);max-height:calc(100vh - 16px);margin:8px}}
+/* Remove Hero Background Image */
+.hero-section {
+    background-image: none !important;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-sm eddve-navbar fixed-top">
+ <div class="container">
+  <a class="navbar-brand" href="index.html">EDDVE.</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar" aria-controls="mynavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="mynavbar">
+   <ul class="navbar-nav mx-auto">
+    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="shop all.html">Shop All</a></li>
+    <li class="nav-item"><a class="nav-link" href="skincare.html">Skincare</a></li>
+    <li class="nav-item"><a class="nav-link active" href="beard care.html">Beard Care</a></li>
+    <li class="nav-item"><a class="nav-link" href="hair care.html">Hair Care</a></li>
+    <li class="nav-item"><a class="nav-link" href="fragrance.html">Fragrance</a></li>
+   </ul>
+   <div class="nav-icons">
+    <a href="#" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search"><i class="bi bi-search"></i></a>
+    <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" aria-label="Account"><i class="bi bi-person"></i></a>
+    <a href="#" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar" aria-label="Cart"><i class="bi bi-bag"></i><span class="count-badge" id="cartCount">0</span></a>
+    <a href="#" data-bs-toggle="offcanvas" data-bs-target="#wishlistSidebar" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="count-badge" id="wishlistCount">0</span></a>
+   </div>
+  </div>
+ </div>
+</nav>
+
+<!-- Wishlist sidebar -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistSidebar">
+ <div class="offcanvas-header"><h5 class="offcanvas-title">My Wishlist</h5><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+ <div class="offcanvas-body"><div id="wishlistItems"></div><a href="#beard-products" class="btn btn-dark w-100 mt-3" data-bs-dismiss="offcanvas">Continue Shopping</a></div>
+</div>
+
+<!-- Cart sidebar -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
+ <div class="offcanvas-header"><h5 class="offcanvas-title">Shopping Bag</h5><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+ <div class="offcanvas-body">
+  <div id="cartItems"></div><hr>
+  <div class="d-flex justify-content-between"><strong>Subtotal</strong><strong id="cartSubtotal">₹0</strong></div>
+  <p class="text-muted small mt-2">Shipping calculated at checkout.</p>
+  <button class="btn btn-dark w-100" id="openCheckoutBtn" type="button">Proceed to Checkout</button>
+ </div>
+</div>
+
+<!-- Login/Register modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header border-0"><h5 class="modal-title">Welcome to EDDVE</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body px-4 pb-4">
+   <ul class="nav nav-pills nav-fill mb-4"><li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#loginTab" type="button">Login</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#registerTab" type="button">Register</button></li></ul>
+   <div class="tab-content">
+    <div class="tab-pane fade show active" id="loginTab"><form class="demo-account-form"><div class="mb-3"><label class="form-label">Email Address</label><input type="email" class="form-control" placeholder="Enter your email" required></div><div class="mb-3"><label class="form-label">Password</label><input type="password" class="form-control" placeholder="Enter password" required></div><button class="btn btn-dark w-100">Login</button></form></div>
+    <div class="tab-pane fade" id="registerTab"><form class="demo-account-form"><div class="mb-3"><label class="form-label">Full Name</label><input type="text" class="form-control" placeholder="Your name" required></div><div class="mb-3"><label class="form-label">Email Address</label><input type="email" class="form-control" placeholder="Your email" required></div><div class="mb-3"><label class="form-label">Password</label><input type="password" class="form-control" placeholder="Create password" required></div><button class="btn btn-dark w-100">Create Account</button></form></div>
+   </div>
+  </div>
+ </div></div>
+</div>
+
+<!-- Search modal -->
+<div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Search Beard Care</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><input type="search" class="form-control" id="productSearchInput" placeholder="Search products..."><div id="searchResults" class="mt-3 small text-muted">Search our beard care collection.</div></div>
+ </div></div>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal fade checkout-modal" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalTitle" aria-hidden="true">
+ <div class="modal-dialog modal-xl modal-dialog-centered">
+  <div class="modal-content">
+   <form id="checkoutForm">
+    <div class="modal-header"><div><h5 class="modal-title fw-bold" id="checkoutModalTitle">EDDVE. Checkout</h5><small class="text-muted">Complete your purchase</small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body" id="checkoutContent">
+     <div class="row g-4">
+      <div class="col-lg-7">
+       <h4 class="checkout-heading">Contact Information</h4>
+       <div class="mb-3"><label class="form-label">Email Address</label><input type="email" class="form-control" name="email" placeholder="Enter your email" required></div>
+       <h4 class="checkout-heading mt-4">Delivery Address</h4>
+       <div class="row g-3">
+        <div class="col-md-6"><label class="form-label">First Name</label><input class="form-control" name="firstName" required></div>
+        <div class="col-md-6"><label class="form-label">Last Name</label><input class="form-control" name="lastName" required></div>
+        <div class="col-12"><label class="form-label">Phone Number</label><input type="tel" class="form-control" name="phone" placeholder="+91" required></div>
+        <div class="col-12"><label class="form-label">Street Address</label><textarea class="form-control" name="address" rows="3" placeholder="House number, street name" required></textarea></div>
+        <div class="col-md-6"><label class="form-label">City</label><input class="form-control" name="city" required></div>
+        <div class="col-md-6"><label class="form-label">State</label><input class="form-control" name="state" required></div>
+        <div class="col-md-6"><label class="form-label">PIN Code</label><input class="form-control" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></div>
+        <div class="col-md-6"><label class="form-label">Country</label><select class="form-select" name="country" required><option value="India" selected>India</option><option value="Other">Other</option></select></div>
+       </div>
+       <h4 class="checkout-heading mt-4">Payment Method</h4>
+       <label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery" checked required> <strong class="ms-1">Cash on Delivery</strong><small class="d-block text-muted ms-4">Pay when your order arrives.</small></label>
+       <label class="payment-option"><input type="radio" name="payment" value="Online Payment"> <strong class="ms-1">Online Payment</strong><small class="d-block text-muted ms-4">Online payment preview (no actual payment).</small></label>
+      </div>
+      <div class="col-lg-5"><div class="checkout-summary"><h5 class="fw-bold mb-4">Your Order</h5><div id="checkoutOrderItems"></div><hr><div class="d-flex justify-content-between mb-2"><span>Subtotal</span><strong id="checkoutSubtotal">₹0</strong></div><div class="d-flex justify-content-between mb-3"><span>Shipping</span><span>Free</span></div><hr><div class="d-flex justify-content-between"><strong>Total</strong><strong id="checkoutTotal">₹0</strong></div></div><p class="small text-muted mt-3">Please review your delivery information before submitting your order.</p></div>
+     </div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Continue Shopping</button><button type="submit" class="btn btn-dark" id="checkoutBtn">Place Order</button></div>
+   </form>
+   <div id="orderSuccessScreen" class="order-success d-none"><i class="bi bi-check-circle-fill"></i><h3>Thank you for your order!</h3><p class="text-muted">Your order has been placed successfully.</p><p>Order reference: <strong id="orderReference"></strong></p><button class="btn btn-dark" data-bs-dismiss="modal">Continue Shopping</button></div>
+  </div>
+ </div>
+</div>
+
+<!-- Beard care hero -->
+<section class="bg-light py-5 hero-section">
+ <div class="container"><div class="row align-items-center g-4 py-4">
+  <div class="col-lg-6">
+   <p class="text-uppercase text-secondary fw-semibold" style="letter-spacing:3px">EDDVE Men's Beard Care</p>
+   <h1 class="display-3 fw-bold text-dark">Own Your <span class="d-block" style="color:#a58a62">Beard Style.</span></h1>
+   <p class="text-secondary fs-5 mt-3">A great beard starts with the right care. Discover premium beard essentials designed for a healthy, well-groomed look.</p>
+   <a href="#beard-products" class="btn btn-dark btn-lg rounded-0 mt-3 px-4">SHOP BEARD CARE <i class="bi bi-arrow-right ms-2"></i></a>
+  </div>
+  <div class="col-lg-6"><img src="img/beard img.jpg" class="img-fluid w-100" alt="Men's Beard Care" style="height:480px;object-fit:cover"></div>
+ </div></div>
+</section>
+
+<!-- Products -->
+<section class="container py-5" id="beard-products">
+ <div class="text-center mb-5">
+
+    <p class="text-secondary text-uppercase fw-semibold">EDDVE COLLECTION</p>
+    <h2 class="fw-bold display-5">Beard Care Essentials</h2><p class="text-secondary">Everything your beard needs for a perfect grooming routine.</p>
+ </div>
+ <div class="row g-4" id="productGrid">
+  <div class="col-12 col-sm-6 col-lg-3 product-item" data-name="Premium Beard Oil" data-price="499" data-image="img/beard oil.jpg">
+   <div class="card product-card border-0 shadow-sm">
+    <button class="wishlist-btn" type="button" aria-label="Add Premium Beard Oil to wishlist">
+    <i class="bi bi-heart"></i></button>
+    <img src="img/beard oil.jpg" class="card-img-top product-img" alt="Beard Oil"><div class="card-body text-center d-flex flex-column">
+    <h5 class="card-title fw-bold">Premium Beard Oil</h5>
+    <p class="card-text text-secondary">Nourishes and softens your beard.</p>
+    <h5 class="fw-bold">₹499</h5><button class="btn btn-dark rounded-0 w-100 mt-auto add-cart-btn" type="button">
+        <i class="bi bi-bag-plus"></i> Add to Cart</button>
+</div>
+</div>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-3 product-item" data-name="Premium Beard Oil" data-price="499" data-image="img/beardoil2.jpg">
+   <div class="card product-card border-0 shadow-sm">
+    <button class="wishlist-btn" type="button" aria-label="Add Premium Beard Oil to wishlist">
+        <i class="bi bi-heart"></i></button>
+        <img src="img/beardoil2.jpg" class="card-img-top product-img" alt="Beard Oil">
+    <div class="card-body text-center d-flex flex-column">
+        <h5 class="card-title fw-bold">Premium Beard Oil</h5>
+        <p class="card-text text-secondary">Nourishes and softens your beard.</p>
+        <h5 class="fw-bold">₹499</h5>
+        <button class="btn btn-dark rounded-0 w-100 mt-auto add-cart-btn" type="button">
+            <i class="bi bi-bag-plus"></i> Add to Cart</button>
+        </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-3 product-item" data-name="Beard Wash" data-price="399" data-image="img/beard wash.jpg">
+   <div class="card product-card border-0 shadow-sm"><button class="wishlist-btn" type="button" aria-label="Add Beard Wash to wishlist"><i class="bi bi-heart"></i></button><img src="img/beard wash.jpg" class="card-img-top product-img" alt="Beard Wash"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold">Beard Wash</h5><p class="card-text text-secondary">Gently cleanses beard and skin.</p><h5 class="fw-bold">₹399</h5><button class="btn btn-dark rounded-0 w-100 mt-auto add-cart-btn" type="button"><i class="bi bi-bag-plus"></i> Add to Cart</button></div></div>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-3 product-item" data-name="Beard Styling Balm" data-price="549" data-image="img/balm01.jpg">
+   <div class="card product-card border-0 shadow-sm"><button class="wishlist-btn" type="button" aria-label="Add Beard Styling Balm to wishlist"><i class="bi bi-heart"></i></button><img src="img/balm01.jpg" class="card-img-top product-img" alt="Beard Balm"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold">Beard Styling Balm</h5><p class="card-text text-secondary">Keeps your beard neat and styled.</p><h5 class="fw-bold">₹549</h5><button class="btn btn-dark rounded-0 w-100 mt-auto add-cart-btn" type="button"><i class="bi bi-bag-plus"></i> Add to Cart</button></div></div>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-3 product-item" data-name="Premium Beard Comb" data-price="299" data-image="img/beard comb.jpg">
+   <div class="card product-card border-0 shadow-sm"><button class="wishlist-btn" type="button" aria-label="Add Premium Beard Comb to wishlist"><i class="bi bi-heart"></i></button><img src="img/beard comb.jpg" class="card-img-top product-img" alt="Beard Comb"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold">Premium Beard Comb</h5><p class="card-text text-secondary">Helps detangle and shape your beard.</p><h5 class="fw-bold">₹299</h5><button class="btn btn-dark rounded-0 w-100 mt-auto add-cart-btn" type="button"><i class="bi bi-bag-plus"></i> Add to Cart</button></div></div>
+  </div>
+ </div>
+ <p id="noProducts" class="empty-state d-none">No products found.</p>
+</section>
+
+<section class="container py-4"><div class="bg-light text-center py-5 px-3"><p class="text-uppercase text-secondary fw-semibold" style="letter-spacing:3px">EDDVE GROOMING</p><h2 class="fw-bold display-5">Your Beard. Your Style.</h2><p class="text-secondary">Look sharp. Feel confident. Every single day.</p><a href="#beard-products" class="btn btn-dark rounded-0 px-4 mt-2">EXPLORE COLLECTION</a></div></section>
+
+<footer class="eddve-footer"><div class="container"><div class="row gy-4">
+ <div class="col-lg-4 col-md-6"><h2 class="footer-logo">EDDVE<span>.</span></h2><p class="footer-description">Redefine Your Grooming. Elevate Your Style. Premium grooming essentials for the modern man.</p><div class="footer-social"><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-pinterest"></i></a></div></div>
+ <div class="col-lg-2 col-md-6"><h5>Quick Links</h5><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="shop all.html">Shop</a></li><li><a href="#">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+ <div class="col-lg-3 col-md-6"><h5>Customer Care</h5><ul class="footer-links"><li><a href="#">FAQs</a></li><li><a href="#">Shipping Policy</a></li><li><a href="#">Return Policy</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+ <div class="col-lg-3 col-md-6"><h5>Contact Us</h5><p class="footer-contact"><i class="bi bi-envelope"></i> www.eddve.com</p><p class="footer-contact"><i class="bi bi-telephone"></i> +91 735631 8583</p><p class="footer-contact"><i class="bi bi-geo-alt"></i> Kerala, India</p></div>
+ </div><div class="footer-bottom"><p>© 2026 EDDVE. All Rights Reserved.</p><p>Crafted for the Modern Man.</p></div></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(() => {
+ // Shared browser storage: same cart and wishlist across EDDVE pages
+ const CART_STORAGE_KEY = 'eddve_cart_v1';
+ const WISHLIST_STORAGE_KEY = 'eddve_wishlist_v1';
+ const readStoredMap = key => {
+  try {
+   const saved = JSON.parse(localStorage.getItem(key) || '[]');
+   return new Map(Array.isArray(saved) ? saved : []);
+  } catch (error) {
+   console.warn('EDDVE storage could not be read:', error);
+   return new Map();
+  }
+ };
+ const cart = readStoredMap(CART_STORAGE_KEY);
+ const wishlist = readStoredMap(WISHLIST_STORAGE_KEY);
+ const saveShoppingData = () => {
+  try {
+   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify([...cart.entries()]));
+   localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify([...wishlist.entries()]));
+  } catch (error) {
+   console.warn('EDDVE shopping data could not be saved:', error);
+  }
+ };
+ const syncWishlistHearts = () => {
+  document.querySelectorAll('.product-item').forEach(card => {
+   const heart = card.querySelector('.wishlist-btn');
+   if (!heart) return;
+   const isSaved = wishlist.has(card.dataset.image);
+   heart.classList.toggle('active', isSaved);
+   heart.innerHTML = isSaved ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+  });
+ };
+ const money = value => '₹' + Number(value).toLocaleString('en-IN');
+ const productFromCard = card => ({
+  id: card.dataset.image,
+  name: card.dataset.name,
+  price: Number(card.dataset.price),
+  image: card.dataset.image
+ });
+ const cards = [...document.querySelectorAll('.product-item')];
+
+ function updateCounts() {
+  document.getElementById('cartCount').textContent = [...cart.values()].reduce((sum,p) => sum+p.qty,0);
+  document.getElementById('wishlistCount').textContent = wishlist.size;
+  saveShoppingData();
+  syncWishlistHearts();
+ }
+ function renderCart() {
+  const host = document.getElementById('cartItems');
+  if (!cart.size) host.innerHTML = '<div class="empty-state"><i class="bi bi-bag fs-2"></i><p class="mt-2">Your shopping bag is empty.</p></div>';
+  else host.innerHTML = [...cart.values()].map(p => `<div class="sidebar-product"><img class="sidebar-product-img" src="${p.image}" alt=""><div class="sidebar-product-info"><h6>${p.name}</h6><p>${money(p.price)}</p><div class="qty-controls"><button type="button" data-cart-action="minus" data-id="${encodeURIComponent(p.id)}" aria-label="Decrease quantity">−</button><span>${p.qty}</span><button type="button" data-cart-action="plus" data-id="${encodeURIComponent(p.id)}" aria-label="Increase quantity">+</button></div></div><button class="btn-close" type="button" data-cart-action="remove" data-id="${encodeURIComponent(p.id)}" aria-label="Remove item"></button></div>`).join('');
+  const subtotal = [...cart.values()].reduce((sum,p)=>sum+p.price*p.qty,0);
+  document.getElementById('cartSubtotal').textContent = money(subtotal);
+  document.getElementById('openCheckoutBtn').disabled = cart.size === 0;
+  updateCounts();
+ }
+ function renderWishlist() {
+  const host = document.getElementById('wishlistItems');
+  if (!wishlist.size) host.innerHTML = '<div class="empty-state"><i class="bi bi-heart fs-2"></i><p class="mt-2">Your wishlist is empty.</p></div>';
+  else host.innerHTML = [...wishlist.values()].map(p => `<div class="sidebar-product"><img class="sidebar-product-img" src="${p.image}" alt=""><div class="sidebar-product-info"><h6>${p.name}</h6><p>${money(p.price)}</p><button class="btn btn-dark btn-sm" type="button" data-wish-action="add" data-id="${encodeURIComponent(p.id)}">Add to Cart</button></div><button class="btn-close" type="button" data-wish-action="remove" data-id="${encodeURIComponent(p.id)}" aria-label="Remove"></button></div>`).join('');
+  updateCounts();
+ }
+ function addCart(p) {
+  if (cart.has(p.id)) cart.get(p.id).qty++;
+  else cart.set(p.id,{...p,qty:1});
+  renderCart();
+ }
+ function renderCheckout() {
+  const items = [...cart.values()];
+  document.getElementById('checkoutOrderItems').innerHTML = items.map(p=>`<div class="checkout-summary-item"><img src="${p.image}" alt=""><div class="checkout-summary-details"><h6>${p.name}</h6><p>Quantity: ${p.qty}</p></div><strong>${money(p.price*p.qty)}</strong></div>`).join('');
+  const subtotal = items.reduce((sum,p)=>sum+p.price*p.qty,0);
+  document.getElementById('checkoutSubtotal').textContent = money(subtotal);
+  document.getElementById('checkoutTotal').textContent = money(subtotal);
+ }
+ cards.forEach(card => {
+  const p = productFromCard(card);
+  card.querySelector('.add-cart-btn').addEventListener('click',()=>addCart(p));
+  const heart = card.querySelector('.wishlist-btn');
+  heart.addEventListener('click',()=>{
+   if(wishlist.has(p.id)){wishlist.delete(p.id);heart.classList.remove('active');heart.innerHTML='<i class="bi bi-heart"></i>';}
+   else{wishlist.set(p.id,p);heart.classList.add('active');heart.innerHTML='<i class="bi bi-heart-fill"></i>';}
+   renderWishlist();
+  });
+ });
+ document.getElementById('cartItems').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-cart-action]'); if(!btn)return;
+  const id=decodeURIComponent(btn.dataset.id), item=cart.get(id); if(!item)return;
+  if(btn.dataset.cartAction==='plus')item.qty++;
+  if(btn.dataset.cartAction==='minus')item.qty--;
+  if(btn.dataset.cartAction==='remove'||item.qty<=0)cart.delete(id);
+  renderCart();
+ });
+ document.getElementById('wishlistItems').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-wish-action]'); if(!btn)return;
+  const id=decodeURIComponent(btn.dataset.id), p=wishlist.get(id); if(!p)return;
+  if(btn.dataset.wishAction==='add')addCart(p);
+  wishlist.delete(id);
+  const card=cards.find(c=>c.dataset.image===id);
+  if(card){const heart=card.querySelector('.wishlist-btn');heart.classList.remove('active');heart.innerHTML='<i class="bi bi-heart"></i>';}
+  renderWishlist();
+ });
+ document.getElementById('openCheckoutBtn').addEventListener('click',()=>{
+  if(!cart.size)return;
+  renderCheckout();
+  const cartEl=document.getElementById('cartSidebar');
+  bootstrap.Offcanvas.getOrCreateInstance(cartEl).hide();
+  cartEl.addEventListener('hidden.bs.offcanvas',()=>bootstrap.Modal.getOrCreateInstance(document.getElementById('checkoutModal')).show(),{once:true});
+ });
+ document.getElementById('checkoutForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!e.currentTarget.reportValidity())return;
+  document.getElementById('checkoutContent').classList.add('d-none');
+  e.currentTarget.querySelector('.modal-footer').classList.add('d-none');
+  document.getElementById('orderReference').textContent='EDD'+Date.now().toString().slice(-8);
+  document.getElementById('orderSuccessScreen').classList.remove('d-none');
+  cart.clear();renderCart();
+ });
+ document.getElementById('checkoutModal').addEventListener('hidden.bs.modal',()=>{
+  const form=document.getElementById('checkoutForm');
+  form.reset();form.querySelector('.modal-footer').classList.remove('d-none');
+  document.getElementById('checkoutContent').classList.remove('d-none');
+  document.getElementById('orderSuccessScreen').classList.add('d-none');
+ });
+ const searchInput=document.getElementById('productSearchInput');
+ searchInput.addEventListener('input',()=>{
+  const q=searchInput.value.trim().toLowerCase();let count=0;
+  cards.forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);card.classList.toggle('d-none',!match);if(match)count++;});
+  document.getElementById('noProducts').classList.toggle('d-none',count>0);
+  document.getElementById('searchResults').textContent=q?(count?`${count} product(s) found.`:'No matching products found.'):'Search our beard care collection.';
+ });
+ document.getElementById('searchModal').addEventListener('hidden.bs.modal',()=>{
+  searchInput.value='';cards.forEach(c=>c.classList.remove('d-none'));document.getElementById('noProducts').classList.add('d-none');
+  document.getElementById('searchResults').textContent='Search our beard care collection.';
+ });
+ document.querySelectorAll('.demo-account-form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())alert('Demo only: connect an authentication backend to enable accounts.');}));
+
+ // Keep open EDDVE tabs in sync when cart/wishlist changes elsewhere.
+ window.addEventListener('storage', event => {
+  if (event.key !== CART_STORAGE_KEY && event.key !== WISHLIST_STORAGE_KEY) return;
+  const latestCart = readStoredMap(CART_STORAGE_KEY);
+  const latestWishlist = readStoredMap(WISHLIST_STORAGE_KEY);
+  cart.clear(); latestCart.forEach((value, key) => cart.set(key, value));
+  wishlist.clear(); latestWishlist.forEach((value, key) => wishlist.set(key, value));
+  renderCart();
+  renderWishlist();
+ });
+ renderCart();renderWishlist();
+})();
+</script>
+</body>
+</html>
